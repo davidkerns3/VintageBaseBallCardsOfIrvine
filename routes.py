@@ -123,11 +123,10 @@ def add_to_cart(card_id):
     if cart_item:
         cart_item.quantity += 1
     else:
-        cart_item = CartItem(
-            session_id=session['session_id'],
-            card_id=card_id,
-            quantity=1
-        )
+        cart_item = CartItem()
+        cart_item.session_id = session['session_id']
+        cart_item.card_id = card_id
+        cart_item.quantity = 1
         db.session.add(cart_item)
     
     db.session.commit()
@@ -172,24 +171,22 @@ def checkout():
     
     if form.validate_on_submit():
         # Create order
-        order = Order(
-            customer_name=form.customer_name.data,
-            customer_email=form.customer_email.data,
-            customer_phone=form.customer_phone.data,
-            shipping_address=form.shipping_address.data,
-            total_amount=total
-        )
+        order = Order()
+        order.customer_name = form.customer_name.data
+        order.customer_email = form.customer_email.data
+        order.customer_phone = form.customer_phone.data
+        order.shipping_address = form.shipping_address.data
+        order.total_amount = total
         db.session.add(order)
         db.session.flush()  # Get the order ID
         
         # Create order items
         for cart_item in cart_items:
-            order_item = OrderItem(
-                order_id=order.id,
-                card_id=cart_item.card_id,
-                quantity=cart_item.quantity,
-                price_at_time=cart_item.card.price
-            )
+            order_item = OrderItem()
+            order_item.order_id = order.id
+            order_item.card_id = cart_item.card_id
+            order_item.quantity = cart_item.quantity
+            order_item.price_at_time = cart_item.card.price
             db.session.add(order_item)
         
         # Clear cart
@@ -232,21 +229,20 @@ def add_card():
                 image_filename = unique_filename
         
         # Create card
-        card = Card(
-            player_name=form.player_name.data,
-            team=form.team.data,
-            year=form.year.data,
-            brand=form.brand.data,
-            card_number=form.card_number.data,
-            sport=SportType(form.sport.data),
-            grading_company=GradingCompany(form.grading_company.data),
-            grade=form.grade.data if form.grade.data else None,
-            condition=CardCondition(form.condition.data) if form.condition.data else None,
-            price=form.price.data,
-            rookie_card=form.rookie_card.data,
-            description=form.description.data,
-            image_filename=image_filename
-        )
+        card = Card()
+        card.player_name = form.player_name.data
+        card.team = form.team.data
+        card.year = form.year.data
+        card.brand = form.brand.data
+        card.card_number = form.card_number.data
+        card.sport = SportType(form.sport.data)
+        card.grading_company = GradingCompany(form.grading_company.data)
+        card.grade = form.grade.data if form.grade.data else None
+        card.condition = CardCondition(form.condition.data) if form.condition.data else None
+        card.price = form.price.data
+        card.rookie_card = form.rookie_card.data
+        card.description = form.description.data
+        card.image_filename = image_filename
         
         db.session.add(card)
         db.session.commit()

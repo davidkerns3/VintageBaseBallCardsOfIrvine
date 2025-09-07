@@ -172,12 +172,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const gradeField = document.getElementById('grade_field');
             const conditionField = document.getElementById('condition_field');
             
-            if (gradingSelect.value === 'Ungraded') {
-                gradeField.style.display = 'none';
-                conditionField.style.display = 'block';
-            } else {
-                gradeField.style.display = 'block';
-                conditionField.style.display = 'none';
+            if (gradeField && conditionField) {
+                if (gradingSelect.value === 'Ungraded') {
+                    gradeField.style.display = 'none';
+                    conditionField.style.display = 'block';
+                } else {
+                    gradeField.style.display = 'block';
+                    conditionField.style.display = 'none';
+                }
             }
         }
         
