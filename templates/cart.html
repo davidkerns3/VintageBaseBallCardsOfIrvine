@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-vintage mb-4">
+                <i class="fas fa-shopping-cart me-2"></i>Shopping Cart
+            </h2>
+            
+            {% if cart_items %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Card</th>
+                                    <th>Details</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr>
+                                    <td>
+                                        {% if item.card.image_filename %}
+                                        <img src="{{ url_for('static', filename='uploads/' + item.card.image_filename) }}" 
+                                             alt="{{ item.card.player_name }}" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                                        {% else %}
+                                        <div class="bg-light d-flex align-items-center justify-content-center img-thumbnail" style="width: 80px; height: 80px;">
+                                            <i class="fas fa-image text-muted"></i>
+                                        </div>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <h6 class="mb-1">{{ item.card.player_name }}</h6>
+                                        <small class="text-muted">
+                                            {{ item.card.year }} {{ item.card.brand }} #{{ item.card.card_number }}<br>
+                                            {{ item.card.team }} - {{ item.card.sport.value.title() }}
+                                            {% if item.card.grading_company.value != 'Ungraded' %}
+                                                <br><span class="badge bg-vintage">{{ item.card.grading_company.value }} {{ item.card.grade }}</span>
+                                            {% endif %}
+                                        </small>
+                                    </td>
+                                    <td class="text-vintage fw-bold">${{ "%.2f"|format(item.card.price) }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td class="text-vintage fw-bold">${{ "%.2f"|format(item.card.price * item.quantity) }}</td>
+                                    <td>
+                                        <a href="{{ url_for('remove_from_cart', item_id=item.id) }}" 
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="return confirm('Remove this item from cart?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot class="table-light">
+                                <tr>
+                                    <th colspan="4" class="text-end">Total:</th>
+                                    <th class="text-vintage">${{ "%.2f"|format(total) }}</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <a href="{{ url_for('catalog') }}" class="btn btn-outline-vintage">
+                                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <a href="{{ url_for('checkout') }}" class="btn btn-vintage btn-lg">
+                                <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% else %}
+            <!-- Empty Cart -->
+            <div class="text-center py-5">
+                <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+                <h3 class="text-muted">Your cart is empty</h3>
+                <p class="text-muted mb-4">Add some vintage cards to your collection!</p>
+                <a href="{{ url_for('catalog') }}" class="btn btn-vintage btn-lg">
+                    <i class="fas fa-search me-2"></i>Browse Cards
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

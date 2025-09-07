@@ -1,0 +1,336 @@
+/* Vintage Sports Card Theme */
+:root {
+    --vintage-brown: #8B4513;
+    --vintage-gold: #DAA520;
+    --vintage-cream: #F5F5DC;
+    --vintage-dark: #654321;
+    --vintage-light: #D2B48C;
+    --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--vintage-cream);
+    color: #333;
+}
+
+/* Text Colors */
+.text-vintage {
+    color: var(--vintage-brown) !important;
+}
+
+/* Navigation */
+.bg-vintage {
+    background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--vintage-gold) !important;
+}
+
+/* Buttons */
+.btn-vintage {
+    background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%);
+    border-color: var(--vintage-brown);
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-vintage:hover {
+    background: linear-gradient(135deg, var(--vintage-dark) 0%, var(--vintage-brown) 100%);
+    border-color: var(--vintage-dark);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.btn-outline-vintage {
+    border-color: var(--vintage-brown);
+    color: var(--vintage-brown);
+    background: transparent;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-vintage:hover {
+    background-color: var(--vintage-brown);
+    border-color: var(--vintage-brown);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Cards */
+.card-vintage {
+    border: none;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.card-vintage:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+}
+
+.card-vintage .card-body {
+    padding: 1.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--vintage-cream) 0%, #FFFFFF 100%);
+    padding: 80px 0;
+    margin-bottom: 2rem;
+}
+
+.hero-images img {
+    border-radius: 15px;
+    box-shadow: var(--card-hover-shadow);
+}
+
+/* Stats Section */
+.stats-section {
+    background: white;
+}
+
+.stat-card {
+    padding: 2rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-3px);
+}
+
+/* Featured Section */
+.featured-section {
+    background: var(--vintage-cream);
+}
+
+/* Badges */
+.bg-vintage {
+    background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%) !important;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+/* Grading Badge */
+.grading-badge {
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Price Display */
+.price-display {
+    font-weight: bold;
+}
+
+/* Tables */
+.table-hover tbody tr:hover {
+    background-color: rgba(218, 165, 32, 0.1);
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--vintage-brown);
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--vintage-gold);
+    box-shadow: 0 0 0 0.2rem rgba(218, 165, 32, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--vintage-brown);
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--vintage-brown);
+    border-color: var(--vintage-light);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--vintage-brown);
+    border-color: var(--vintage-brown);
+}
+
+.pagination .page-link:hover {
+    color: white;
+    background-color: var(--vintage-brown);
+    border-color: var(--vintage-brown);
+}
+
+/* Alert Styles */
+.alert-info {
+    background-color: rgba(218, 165, 32, 0.1);
+    border-color: var(--vintage-gold);
+    color: var(--vintage-dark);
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Image Thumbnails */
+.img-thumbnail {
+    border: 2px solid var(--vintage-light);
+    transition: border-color 0.3s ease;
+}
+
+.img-thumbnail:hover {
+    border-color: var(--vintage-gold);
+}
+
+/* Card Detail Specific */
+.sticky-top {
+    top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 0;
+        text-align: center;
+    }
+    
+    .hero-section .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .card-vintage .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-section {
+        padding: 30px 0;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Hover Effects for Images */
+.card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.card-vintage:hover .card-img-top {
+    transform: scale(1.02);
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    .pagination,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--vintage-cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--vintage-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--vintage-brown);
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* About Section */
+.about-section {
+    background: white;
+}
+
+/* Dropdown Menus */
+.dropdown-menu {
+    border: none;
+    box-shadow: var(--card-shadow);
+}
+
+.dropdown-item:hover {
+    background-color: var(--vintage-cream);
+    color: var(--vintage-brown);
+}
+
+/* Input Group Styling */
+.input-group-text {
+    background-color: var(--vintage-cream);
+    border-color: #ced4da;
+    color: var(--vintage-brown);
+    font-weight: 500;
+}

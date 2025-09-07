@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-vintage">Admin Dashboard</h2>
+                <a href="{{ url_for('add_card') }}" class="btn btn-vintage">
+                    <i class="fas fa-plus me-2"></i>Add New Card
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cards Management -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Card Inventory</h5>
+                </div>
+                <div class="card-body">
+                    {% if cards %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Player</th>
+                                    <th>Details</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Added</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for card in cards %}
+                                <tr>
+                                    <td>
+                                        {% if card.image_filename %}
+                                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                                             alt="{{ card.player_name }}" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">
+                                        {% else %}
+                                        <div class="bg-light d-flex align-items-center justify-content-center img-thumbnail" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-image text-muted small"></i>
+                                        </div>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <strong>{{ card.player_name }}</strong><br>
+                                        <small class="text-muted">{{ card.team }}</small>
+                                    </td>
+                                    <td>
+                                        {{ card.year }} {{ card.brand }} #{{ card.card_number }}<br>
+                                        <span class="badge bg-secondary">{{ card.sport.value.title() }}</span>
+                                        {% if card.grading_company.value != 'Ungraded' %}
+                                            <span class="badge bg-vintage">{{ card.grading_company.value }} {{ card.grade }}</span>
+                                        {% endif %}
+                                        {% if card.rookie_card %}
+                                            <span class="badge bg-warning text-dark">RC</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-vintage fw-bold">${{ "%.2f"|format(card.price) }}</td>
+                                    <td>
+                                        {% if card.is_available %}
+                                            <span class="badge bg-success">Available</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Unavailable</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ card.date_added.strftime('%m/%d/%Y') }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="{{ url_for('toggle_availability', card_id=card.id) }}" class="btn btn-outline-warning">
+                                                <i class="fas fa-toggle-on"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No cards in inventory</h5>
+                        <a href="{{ url_for('add_card') }}" class="btn btn-vintage">
+                            <i class="fas fa-plus me-2"></i>Add First Card
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Orders Management -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Orders</h5>
+                </div>
+                <div class="card-body">
+                    {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Contact</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td><strong>#{{ order.id }}</strong></td>
+                                    <td>{{ order.customer_name }}</td>
+                                    <td>
+                                        <small>
+                                            {{ order.customer_email }}<br>
+                                            {% if order.customer_phone %}{{ order.customer_phone }}{% endif %}
+                                        </small>
+                                    </td>
+                                    <td class="text-vintage fw-bold">${{ "%.2f"|format(order.total_amount) }}</td>
+                                    <td>
+                                        <span class="badge bg-warning">{{ order.status.title() }}</span>
+                                    </td>
+                                    <td>{{ order.date_created.strftime('%m/%d/%Y %I:%M %p') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No orders yet</h5>
+                        <p class="text-muted">Orders will appear here when customers make purchases.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

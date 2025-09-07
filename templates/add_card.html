@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Card - Admin - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-vintage mb-0">
+                        <i class="fas fa-plus me-2"></i>Add New Card
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-vintage border-bottom pb-2">Basic Information</h5>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.player_name.label(class="form-label") }}
+                                {{ form.player_name(class="form-control") }}
+                                {% if form.player_name.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.player_name.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.team.label(class="form-label") }}
+                                {{ form.team(class="form-control") }}
+                                {% if form.team.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.team.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ form.year.label(class="form-label") }}
+                                {{ form.year(class="form-control") }}
+                                {% if form.year.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.year.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form.brand.label(class="form-label") }}
+                                {{ form.brand(class="form-control", placeholder="Topps, Fleer, etc.") }}
+                                {% if form.brand.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.brand.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form.card_number.label(class="form-label") }}
+                                {{ form.card_number(class="form-control") }}
+                                {% if form.card_number.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.card_number.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.sport.label(class="form-label") }}
+                                {{ form.sport(class="form-select") }}
+                                {% if form.sport.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.sport.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check mt-4">
+                                    {{ form.rookie_card(class="form-check-input") }}
+                                    {{ form.rookie_card.label(class="form-check-label") }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Grading Information -->
+                        <div class="row mb-4 mt-4">
+                            <div class="col-12">
+                                <h5 class="text-vintage border-bottom pb-2">Grading & Condition</h5>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ form.grading_company.label(class="form-label") }}
+                                {{ form.grading_company(class="form-select", id="grading_company") }}
+                                {% if form.grading_company.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.grading_company.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3" id="grade_field">
+                                {{ form.grade.label(class="form-label") }}
+                                {{ form.grade(class="form-control", placeholder="10, 9.5, 9, etc.") }}
+                                {% if form.grade.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.grade.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3" id="condition_field">
+                                {{ form.condition.label(class="form-label") }}
+                                {{ form.condition(class="form-select") }}
+                                {% if form.condition.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.condition.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Pricing -->
+                        <div class="row mb-4 mt-4">
+                            <div class="col-12">
+                                <h5 class="text-vintage border-bottom pb-2">Pricing & Media</h5>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.price.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    {{ form.price(class="form-control") }}
+                                </div>
+                                {% if form.price.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.price.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.image.label(class="form-label") }}
+                                {{ form.image(class="form-control") }}
+                                {% if form.image.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.image.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mb-4">
+                            {{ form.description.label(class="form-label") }}
+                            {{ form.description(class="form-control", rows="4", placeholder="Additional details about the card condition, rarity, or history...") }}
+                            {% if form.description.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.description.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a href="{{ url_for('admin') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Admin
+                                </a>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                {{ form.submit(class="btn btn-vintage btn-lg") }}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gradingCompanyField = document.getElementById('grading_company');
+    const gradeField = document.getElementById('grade_field');
+    const conditionField = document.getElementById('condition_field');
+    
+    function toggleFields() {
+        if (gradingCompanyField.value === 'Ungraded') {
+            gradeField.style.display = 'none';
+            conditionField.style.display = 'block';
+        } else {
+            gradeField.style.display = 'block';
+            conditionField.style.display = 'none';
+        }
+    }
+    
+    gradingCompanyField.addEventListener('change', toggleFields);
+    toggleFields(); // Initialize on page load
+});
+</script>
+{% endblock %}

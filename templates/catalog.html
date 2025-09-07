@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Card Catalog - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Search and Filters Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-header bg-vintage text-white">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Search & Filter</h5>
+                </div>
+                <div class="card-body">
+                    <form method="GET" action="{{ url_for('catalog') }}">
+                        <!-- Search Query -->
+                        <div class="mb-3">
+                            <label for="query" class="form-label">Search Cards</label>
+                            <input type="text" class="form-control" id="query" name="query" 
+                                   value="{{ request.args.get('query', '') }}" 
+                                   placeholder="Player, team, brand...">
+                        </div>
+                        
+                        <!-- Sport Filter -->
+                        <div class="mb-3">
+                            <label for="sport" class="form-label">Sport</label>
+                            <select class="form-select" id="sport" name="sport">
+                                <option value="">All Sports</option>
+                                <option value="baseball" {% if request.args.get('sport') == 'baseball' %}selected{% endif %}>Baseball</option>
+                                <option value="basketball" {% if request.args.get('sport') == 'basketball' %}selected{% endif %}>Basketball</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Year Range -->
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label for="year_min" class="form-label">Year From</label>
+                                <input type="number" class="form-control" id="year_min" name="year_min" 
+                                       value="{{ request.args.get('year_min', '') }}" 
+                                       min="1950" max="2024" placeholder="1957">
+                            </div>
+                            <div class="col-6">
+                                <label for="year_max" class="form-label">Year To</label>
+                                <input type="number" class="form-control" id="year_max" name="year_max" 
+                                       value="{{ request.args.get('year_max', '') }}" 
+                                       min="1950" max="2024" placeholder="1970">
+                            </div>
+                        </div>
+                        
+                        <!-- Grading Company -->
+                        <div class="mb-3">
+                            <label for="grading_company" class="form-label">Grading</label>
+                            <select class="form-select" id="grading_company" name="grading_company">
+                                <option value="">All Cards</option>
+                                <option value="PSA" {% if request.args.get('grading_company') == 'PSA' %}selected{% endif %}>PSA</option>
+                                <option value="BGS" {% if request.args.get('grading_company') == 'BGS' %}selected{% endif %}>BGS</option>
+                                <option value="SGC" {% if request.args.get('grading_company') == 'SGC' %}selected{% endif %}>SGC</option>
+                                <option value="Ungraded" {% if request.args.get('grading_company') == 'Ungraded' %}selected{% endif %}>Ungraded</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label for="price_min" class="form-label">Min Price</label>
+                                <input type="number" class="form-control" id="price_min" name="price_min" 
+                                       value="{{ request.args.get('price_min', '') }}" 
+                                       min="0" step="0.01" placeholder="0">
+                            </div>
+                            <div class="col-6">
+                                <label for="price_max" class="form-label">Max Price</label>
+                                <input type="number" class="form-control" id="price_max" name="price_max" 
+                                       value="{{ request.args.get('price_max', '') }}" 
+                                       min="0" step="0.01" placeholder="1000">
+                            </div>
+                        </div>
+                        
+                        <!-- Rookie Cards Only -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rookie_only" name="rookie_only" 
+                                       {% if request.args.get('rookie_only') %}checked{% endif %}>
+                                <label class="form-check-label" for="rookie_only">
+                                    Rookie Cards Only
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-vintage w-100 mb-2">
+                            <i class="fas fa-search me-2"></i>Apply Filters
+                        </button>
+                        <a href="{{ url_for('catalog') }}" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-undo me-2"></i>Clear All
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cards Grid -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-vintage">Card Catalog</h2>
+                <p class="text-muted mb-0">
+                    {% if cards.total %}
+                        Showing {{ cards.per_page * (cards.page - 1) + 1 }} - 
+                        {{ cards.per_page * cards.page if cards.per_page * cards.page <= cards.total else cards.total }} 
+                        of {{ cards.total }} cards
+                    {% else %}
+                        No cards found
+                    {% endif %}
+                </p>
+            </div>
+            
+            {% if cards.items %}
+            <div class="row">
+                {% for card in cards.items %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card card-vintage h-100">
+                        {% if card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                             class="card-img-top" alt="{{ card.player_name }}" style="height: 250px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ card.player_name }}</h5>
+                            <p class="card-text text-muted mb-2">
+                                {{ card.year }} {{ card.brand }} #{{ card.card_number }}
+                            </p>
+                            <p class="card-text">
+                                <span class="badge bg-secondary">{{ card.sport.value.title() }}</span>
+                                <span class="badge bg-primary">{{ card.team }}</span>
+                                {% if card.rookie_card %}
+                                    <span class="badge bg-warning text-dark">RC</span>
+                                {% endif %}
+                            </p>
+                            
+                            {% if card.grading_company.value != 'Ungraded' %}
+                            <p class="card-text">
+                                <span class="badge bg-vintage">{{ card.grading_company.value }} {{ card.grade }}</span>
+                            </p>
+                            {% else %}
+                            <p class="card-text">
+                                <span class="badge bg-secondary">{{ card.condition.value if card.condition else 'Ungraded' }}</span>
+                            </p>
+                            {% endif %}
+                            
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 text-vintage mb-0">${{ "%.2f"|format(card.price) }}</span>
+                                    <div>
+                                        <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-vintage btn-sm me-1">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{{ url_for('add_to_cart', card_id=card.id) }}" class="btn btn-vintage btn-sm">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if cards.pages > 1 %}
+            <nav aria-label="Card pagination">
+                <ul class="pagination justify-content-center">
+                    {% if cards.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('catalog', page=cards.prev_num, **request.args) }}">Previous</a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for page_num in cards.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num != cards.page %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('catalog', page=page_num, **request.args) }}">{{ page_num }}</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_num }}</span>
+                                </li>
+                            {% endif %}
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if cards.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('catalog', page=cards.next_num, **request.args) }}">Next</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+            
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">No cards found</h3>
+                <p class="text-muted">Try adjusting your search criteria or browse all cards.</p>
+                <a href="{{ url_for('catalog') }}" class="btn btn-vintage">
+                    <i class="fas fa-undo me-2"></i>Clear Filters
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

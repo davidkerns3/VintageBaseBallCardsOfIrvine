@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.player_name }} - {{ card.year }} {{ card.brand }} - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Card Image -->
+        <div class="col-lg-6 mb-4">
+            {% if card.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                 class="img-fluid rounded shadow" alt="{{ card.player_name }}">
+            {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center rounded shadow" style="height: 500px;">
+                <i class="fas fa-image fa-5x text-muted"></i>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Card Details -->
+        <div class="col-lg-6">
+            <div class="card card-vintage">
+                <div class="card-body">
+                    <h1 class="card-title text-vintage">{{ card.player_name }}</h1>
+                    <h2 class="h4 text-muted mb-3">{{ card.year }} {{ card.brand }} #{{ card.card_number }}</h2>
+                    
+                    <!-- Badges -->
+                    <div class="mb-3">
+                        <span class="badge bg-secondary me-1">{{ card.sport.value.title() }}</span>
+                        <span class="badge bg-primary me-1">{{ card.team }}</span>
+                        {% if card.rookie_card %}
+                            <span class="badge bg-warning text-dark me-1">Rookie Card</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Grading Information -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h5>Grading</h5>
+                            {% if card.grading_company.value != 'Ungraded' %}
+                                <div class="grading-badge bg-vintage text-white p-3 rounded text-center">
+                                    <div class="h4 mb-1">{{ card.grading_company.value }}</div>
+                                    <div class="h2 mb-0">{{ card.grade }}</div>
+                                </div>
+                            {% else %}
+                                <div class="grading-badge bg-secondary text-white p-3 rounded text-center">
+                                    <div class="h5 mb-1">Ungraded</div>
+                                    <div class="h6 mb-0">{{ card.condition.value if card.condition else 'N/A' }}</div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-6">
+                            <h5>Price</h5>
+                            <div class="price-display text-vintage">
+                                <span class="display-4">${{ "%.2f"|format(card.price) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Specifications -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Card Specifications</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Year:</strong> {{ card.year }}<br>
+                                    <strong>Brand:</strong> {{ card.brand }}<br>
+                                    <strong>Number:</strong> #{{ card.card_number }}
+                                </div>
+                                <div class="col-6">
+                                    <strong>Sport:</strong> {{ card.sport.value.title() }}<br>
+                                    <strong>Team:</strong> {{ card.team }}<br>
+                                    <strong>Added:</strong> {{ card.date_added.strftime('%B %d, %Y') }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    {% if card.description %}
+                    <div class="mb-4">
+                        <h5>Description</h5>
+                        <p class="text-muted">{{ card.description }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Add to Cart Button -->
+                    {% if card.is_available %}
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('add_to_cart', card_id=card.id) }}" class="btn btn-vintage btn-lg">
+                            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>This card is currently unavailable.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Cards -->
+    {% if related_cards %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-vintage mb-4">Related Cards</h3>
+            <div class="row">
+                {% for related_card in related_cards %}
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card card-vintage h-100">
+                        {% if related_card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + related_card.image_filename) }}" 
+                             class="card-img-top" alt="{{ related_card.player_name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image fa-2x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="card-body">
+                            <h6 class="card-title">{{ related_card.player_name }}</h6>
+                            <p class="card-text small text-muted">
+                                {{ related_card.year }} {{ related_card.brand }} #{{ related_card.card_number }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-vintage fw-bold">${{ "%.2f"|format(related_card.price) }}</span>
+                                <a href="{{ url_for('card_detail', card_id=related_card.id) }}" class="btn btn-vintage btn-sm">
+                                    View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
