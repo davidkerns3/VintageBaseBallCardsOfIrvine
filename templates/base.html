@@ -44,13 +44,17 @@
                             Categories
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ url_for('catalog', sport='baseball') }}">Baseball Cards</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('catalog', sport='basketball') }}">Basketball Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', sport='baseball') }}">⚾ Baseball Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', sport='basketball') }}">🏀 Basketball Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', sport='football') }}">🏈 Football Cards</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ url_for('graded_cards') }}"><i class="fas fa-certificate me-2"></i>Graded Cards</a></li>
                             <li><a class="dropdown-item" href="{{ url_for('ungraded_cards') }}"><i class="fas fa-box-open me-2"></i>Ungraded Cards</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('catalog', grading_company='SGC') }}">SGC Graded</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', category='ROOKIE') }}"><i class="fas fa-star me-2"></i>Rookie Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', category='SPECIALTY') }}"><i class="fas fa-gem me-2"></i>Specialty Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', category='NOVELTY') }}"><i class="fas fa-trophy me-2"></i>Novelty Items</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', category='REPRINT') }}"><i class="fas fa-copy me-2"></i>Reprints</a></li>
                         </ul>
                     </li>
                 </ul>

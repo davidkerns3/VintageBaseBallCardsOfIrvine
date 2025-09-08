@@ -19,6 +19,7 @@ def index():
     total_cards = Card.query.filter_by(is_available=True).count()
     baseball_cards = Card.query.filter_by(sport=SportType.BASEBALL, is_available=True).count()
     basketball_cards = Card.query.filter_by(sport=SportType.BASKETBALL, is_available=True).count()
+    football_cards = Card.query.filter_by(sport=SportType.FOOTBALL, is_available=True).count()
     graded_cards = Card.query.filter(Card.grading_company != GradingCompany.UNGRADED, Card.is_available == True).count()
     
     return render_template('index.html', 
@@ -26,6 +27,7 @@ def index():
                          total_cards=total_cards,
                          baseball_cards=baseball_cards,
                          basketball_cards=basketball_cards,
+                         football_cards=football_cards,
                          graded_cards=graded_cards)
 
 @app.route('/catalog')
@@ -50,6 +52,10 @@ def catalog():
     sport = request.args.get('sport', '')
     if sport:
         query = query.filter(Card.sport == SportType(sport))
+    
+    category = request.args.get('category', '')
+    if category:
+        query = query.filter(Card.category == CardCategory(category))
     
     year_min = request.args.get('year_min', type=int)
     if year_min:
