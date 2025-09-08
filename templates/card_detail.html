@@ -33,9 +33,18 @@
                         {% endif %}
                     </div>
                     
-                    <!-- Grading Information -->
+                    <!-- Quality Score & Grading Information -->
                     <div class="row mb-4">
-                        <div class="col-6">
+                        <div class="col-4">
+                            <h5>Quality Score</h5>
+                            <div class="text-center p-3 rounded border">
+                                <div class="h1 text-{% if card.quality_score >= 8 %}success{% elif card.quality_score >= 6 %}warning{% else %}secondary{% endif %} mb-1">
+                                    {{ card.quality_score or 0 }}
+                                </div>
+                                <small class="text-muted">out of 10</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
                             <h5>Grading</h5>
                             {% if card.grading_company.value != 'Ungraded' %}
                                 <div class="grading-badge bg-vintage text-white p-3 rounded text-center">
@@ -49,9 +58,9 @@
                                 </div>
                             {% endif %}
                         </div>
-                        <div class="col-6">
+                        <div class="col-4">
                             <h5>Price</h5>
-                            <div class="price-display text-vintage">
+                            <div class="price-display text-vintage text-center">
                                 <span class="display-4">${{ "%.2f"|format(card.price) }}</span>
                             </div>
                         </div>
@@ -65,16 +74,24 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-6">
+                                    <strong>Player:</strong> {{ card.player_name }}<br>
                                     <strong>Year:</strong> {{ card.year }}<br>
-                                    <strong>Brand:</strong> {{ card.brand }}<br>
+                                    <strong>Company:</strong> {{ card.brand }}<br>
                                     <strong>Number:</strong> #{{ card.card_number }}
                                 </div>
                                 <div class="col-6">
                                     <strong>Sport:</strong> {{ card.sport.value.title() }}<br>
                                     <strong>Team:</strong> {{ card.team }}<br>
+                                    <strong>Grading Company:</strong> {{ card.grading_company.value }}<br>
                                     <strong>Added:</strong> {{ card.date_added.strftime('%B %d, %Y') }}
                                 </div>
                             </div>
+                            {% if card.certification_info %}
+                            <div class="mt-3 p-3 bg-light rounded">
+                                <strong>Certification Details:</strong><br>
+                                <small class="text-muted">{{ card.certification_info }}</small>
+                            </div>
+                            {% endif %}
                         </div>
                     </div>
                     
