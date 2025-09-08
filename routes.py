@@ -1,5 +1,7 @@
 import os
 import uuid
+from decimal import Decimal
+import paypalrestsdk
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from werkzeug.utils import secure_filename
 from sqlalchemy import and_, or_
@@ -205,6 +207,124 @@ def checkout():
         return redirect(url_for('index'))
     
     return render_template('checkout.html', form=form, cart_items=cart_items, total=total)
+
+@app.route('/create-paypal-payment', methods=['POST'])
+def create_paypal_payment():
+    if 'session_id' not in session:
+        return jsonify({'error': 'Cart is empty'}), 400
+    
+    cart_items = CartItem.query.filter_by(session_id=session['session_id']).all()
+    if not cart_items:
+        return jsonify({'error': 'Cart is empty'}), 400
+    
+    total = sum(item.card.price * item.quantity for item in cart_items)
+    
+    # Create PayPal payment
+    payment = paypalrestsdk.Payment({
+        "intent": "sale",
+        "payer": {
+            "payment_method": "paypal"
+        },
+        "redirect_urls": {
+            "return_url": url_for('paypal_success', _external=True),
+            "cancel_url": url_for('paypal_cancel', _external=True)
+        },
+        "transactions": [{
+            "item_list": {
+                "items": [{
+                    "name": f"{item.card.player_name} - {item.card.year} {item.card.brand}",
+                    "sku": str(item.card.id),
+                    "price": str(item.card.price),
+                    "currency": "USD",
+                    "quantity": item.quantity
+                } for item in cart_items]
+            },
+            "amount": {
+                "total": str(total),
+                "currency": "USD"
+            },
+            "description": "Vintage Sports Cards Purchase"
+        }]
+    })
+    
+    if payment.create():
+        # Store payment ID in session for later verification
+        session['paypal_payment_id'] = payment.id
+        
+        # Find approval URL
+        for link in payment.links:
+            if link.rel == "approval_url":
+                return jsonify({'approval_url': link.href})
+        
+        return jsonify({'error': 'No approval URL found'}), 500
+    else:
+        app.logger.error(f"PayPal payment creation failed: {payment.error}")
+        return jsonify({'error': 'Payment creation failed'}), 500
+
+@app.route('/paypal-success')
+def paypal_success():
+    payment_id = session.get('paypal_payment_id')
+    payer_id = request.args.get('PayerID')
+    
+    if not payment_id or not payer_id:
+        flash('Payment verification failed.', 'error')
+        return redirect(url_for('cart'))
+    
+    # Get the payment object
+    payment = paypalrestsdk.Payment.find(payment_id)
+    
+    # Execute the payment
+    if payment.execute({"payer_id": payer_id}):
+        # Payment successful, create order
+        cart_items = CartItem.query.filter_by(session_id=session['session_id']).all()
+        total = sum(item.card.price * item.quantity for item in cart_items)
+        
+        # Create order record
+        order = Order()
+        order.customer_name = "PayPal Customer"  # Will be updated with form data
+        order.customer_email = payment.payer.payer_info.email if hasattr(payment.payer, 'payer_info') else "paypal@customer.com"
+        order.customer_phone = ""
+        order.shipping_address = "PayPal Address - Contact customer for details"
+        order.total_amount = total
+        order.status = 'paid'
+        db.session.add(order)
+        db.session.flush()
+        
+        # Create order items
+        for cart_item in cart_items:
+            order_item = OrderItem()
+            order_item.order_id = order.id
+            order_item.card_id = cart_item.card_id
+            order_item.quantity = cart_item.quantity
+            order_item.price_at_time = cart_item.card.price
+            db.session.add(order_item)
+        
+        # Clear cart
+        CartItem.query.filter_by(session_id=session['session_id']).delete()
+        
+        # Clear PayPal payment ID from session
+        session.pop('paypal_payment_id', None)
+        
+        db.session.commit()
+        
+        flash(f'Payment successful! Order #{order.id} has been placed.', 'success')
+        return redirect(url_for('order_confirmation', order_id=order.id))
+    else:
+        app.logger.error(f"PayPal payment execution failed: {payment.error}")
+        flash('Payment execution failed. Please try again.', 'error')
+        return redirect(url_for('cart'))
+
+@app.route('/paypal-cancel')
+def paypal_cancel():
+    # Clear PayPal payment ID from session
+    session.pop('paypal_payment_id', None)
+    flash('Payment was cancelled.', 'info')
+    return redirect(url_for('cart'))
+
+@app.route('/order-confirmation/<int:order_id>')
+def order_confirmation(order_id):
+    order = Order.query.get_or_404(order_id)
+    return render_template('order_confirmation.html', order=order)
 
 @app.route('/admin')
 def admin():

@@ -1,5 +1,6 @@
 import os
 import logging
+import paypalrestsdk
 
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
@@ -26,6 +27,13 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 }
 app.config["UPLOAD_FOLDER"] = "static/uploads"
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16MB max file size
+
+# PayPal configuration
+paypalrestsdk.configure({
+    "mode": "sandbox",  # sandbox or live
+    "client_id": os.environ.get("PAYPAL_CLIENT_ID"),
+    "client_secret": os.environ.get("PAYPAL_CLIENT_SECRET")
+})
 
 # initialize the app with the extension
 db.init_app(app)
