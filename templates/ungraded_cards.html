@@ -55,6 +55,11 @@
                         {% if card.rookie_card %}
                             <span class="badge bg-warning text-dark">RC</span>
                         {% endif %}
+                        {% if card.back_image_filename %}
+                            <span class="badge bg-info text-dark" title="Both front and back images available">
+                                <i class="fas fa-images"></i> F/B
+                            </span>
+                        {% endif %}
                     </p>
                     
                     <!-- Quality Score & Condition -->

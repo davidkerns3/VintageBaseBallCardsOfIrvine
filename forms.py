@@ -20,7 +20,8 @@ class CardForm(FlaskForm):
     rookie_card = BooleanField('Rookie Card')
     description = TextAreaField('Description')
     
-    image = FileField('Card Image', validators=[FileAllowed(['jpg', 'jpeg', 'png', 'gif'], 'Images only!')])
+    image = FileField('Front Image', validators=[FileAllowed(['jpg', 'jpeg', 'png', 'gif'], 'Images only!')])
+    back_image = FileField('Back Image (Optional)', validators=[FileAllowed(['jpg', 'jpeg', 'png', 'gif'], 'Images only!')])
     
     submit = SubmitField('Add Card')
 

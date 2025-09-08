@@ -48,6 +48,7 @@ class Card(db.Model):
     
     # Images
     image_filename = db.Column(db.String(200))
+    back_image_filename = db.Column(db.String(200))
     
     # Metadata
     date_added = db.Column(db.DateTime, default=datetime.utcnow)

@@ -5,11 +5,39 @@
 {% block content %}
 <div class="container my-5">
     <div class="row">
-        <!-- Card Image -->
+        <!-- Card Image with Front/Back Toggle -->
         <div class="col-lg-6 mb-4">
             {% if card.image_filename %}
-            <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
-                 class="img-fluid rounded shadow" alt="{{ card.player_name }}">
+                {% if card.back_image_filename %}
+                <!-- Card with both front and back -->
+                <div class="card-image-container position-relative">
+                    <img id="cardFrontImage" src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                         class="img-fluid rounded shadow card-flip-image" alt="{{ card.player_name }} - Front" style="display: block;">
+                    <img id="cardBackImage" src="{{ url_for('static', filename='uploads/' + card.back_image_filename) }}" 
+                         class="img-fluid rounded shadow card-flip-image" alt="{{ card.player_name }} - Back" style="display: none;">
+                    
+                    <!-- Front/Back Toggle Buttons -->
+                    <div class="card-toggle-buttons position-absolute top-0 end-0 m-3">
+                        <div class="btn-group" role="group">
+                            <button type="button" id="frontBtn" class="btn btn-vintage btn-sm active" onclick="showCardSide('front')">
+                                <i class="fas fa-eye me-1"></i>Front
+                            </button>
+                            <button type="button" id="backBtn" class="btn btn-outline-vintage btn-sm" onclick="showCardSide('back')">
+                                <i class="fas fa-info-circle me-1"></i>Back
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Side Indicator -->
+                    <div class="position-absolute bottom-0 start-0 m-3">
+                        <span id="sideIndicator" class="badge bg-vintage">Front Side</span>
+                    </div>
+                </div>
+                {% else %}
+                <!-- Card with front only -->
+                <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                     class="img-fluid rounded shadow" alt="{{ card.player_name }}">
+                {% endif %}
             {% else %}
             <div class="bg-light d-flex align-items-center justify-content-center rounded shadow" style="height: 500px;">
                 <i class="fas fa-image fa-5x text-muted"></i>

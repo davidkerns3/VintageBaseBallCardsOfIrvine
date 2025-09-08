@@ -180,6 +180,18 @@
                                     </div>
                                 {% endif %}
                             </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.back_image.label(class="form-label") }}
+                                {{ form.back_image(class="form-control") }}
+                                <small class="form-text text-muted">Upload back of card if available (shows stats, etc.)</small>
+                                {% if form.back_image.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.back_image.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
                         </div>
                         
                         <!-- Description -->

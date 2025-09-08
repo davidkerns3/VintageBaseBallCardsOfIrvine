@@ -211,7 +211,7 @@ def add_card():
     form = CardForm()
     
     if form.validate_on_submit():
-        # Handle file upload
+        # Handle front image upload
         image_filename = None
         if form.image.data:
             file = form.image.data
@@ -219,7 +219,7 @@ def add_card():
                 filename = secure_filename(file.filename)
                 # Add unique identifier to prevent conflicts
                 name, ext = os.path.splitext(filename)
-                unique_filename = f"{name}_{uuid.uuid4().hex[:8]}{ext}"
+                unique_filename = f"{name}_front_{uuid.uuid4().hex[:8]}{ext}"
                 
                 # Ensure upload directory exists
                 upload_dir = app.config['UPLOAD_FOLDER']
@@ -228,6 +228,24 @@ def add_card():
                 file_path = os.path.join(upload_dir, unique_filename)
                 file.save(file_path)
                 image_filename = unique_filename
+
+        # Handle back image upload
+        back_image_filename = None
+        if form.back_image.data:
+            file = form.back_image.data
+            if allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                # Add unique identifier to prevent conflicts
+                name, ext = os.path.splitext(filename)
+                unique_filename = f"{name}_back_{uuid.uuid4().hex[:8]}{ext}"
+                
+                # Ensure upload directory exists
+                upload_dir = app.config['UPLOAD_FOLDER']
+                os.makedirs(upload_dir, exist_ok=True)
+                
+                file_path = os.path.join(upload_dir, unique_filename)
+                file.save(file_path)
+                back_image_filename = unique_filename
         
         # Create card
         card = Card()
@@ -244,6 +262,7 @@ def add_card():
         card.rookie_card = form.rookie_card.data
         card.description = form.description.data
         card.image_filename = image_filename
+        card.back_image_filename = back_image_filename
         
         db.session.add(card)
         db.session.commit()
