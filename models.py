@@ -6,6 +6,7 @@ import enum
 class SportType(enum.Enum):
     BASEBALL = "baseball"
     BASKETBALL = "basketball"
+    FOOTBALL = "football"
 
 class GradingCompany(enum.Enum):
     PSA = "PSA"
@@ -22,6 +23,15 @@ class CardCondition(enum.Enum):
     FAIR = "Fair"
     POOR = "Poor"
 
+class CardCategory(enum.Enum):
+    STANDARD = "Standard"
+    ROOKIE = "Rookie Card"
+    SPECIALTY = "Specialty"
+    NOVELTY = "Novelty"
+    REPRINT = "Reprint"
+    AUTOGRAPH = "Autographed"
+    MEMORABILIA = "Memorabilia"
+
 class Card(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     
@@ -32,6 +42,7 @@ class Card(db.Model):
     brand = db.Column(db.String(50), nullable=False)  # Topps, Fleer, etc.
     card_number = db.Column(db.String(20), nullable=False)
     sport = db.Column(db.Enum(SportType), nullable=False)
+    category = db.Column(db.Enum(CardCategory), nullable=False, default=CardCategory.STANDARD)
     
     # Condition and grading
     grading_company = db.Column(db.Enum(GradingCompany), nullable=False, default=GradingCompany.UNGRADED)

@@ -4,7 +4,7 @@ from flask import render_template, request, redirect, url_for, flash, session, j
 from werkzeug.utils import secure_filename
 from sqlalchemy import and_, or_
 from app import app, db
-from models import Card, CartItem, Order, OrderItem, SportType, GradingCompany, CardCondition
+from models import Card, CartItem, Order, OrderItem, SportType, GradingCompany, CardCondition, CardCategory
 from forms import CardForm, SearchForm, CheckoutForm
 
 def allowed_file(filename):
