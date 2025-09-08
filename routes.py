@@ -40,10 +40,11 @@ def catalog():
     # Apply filters
     search_query = request.args.get('query', '')
     if search_query:
+        search_term = f"%{search_query.lower()}%"
         query = query.filter(or_(
-            Card.player_name.contains(search_query),
-            Card.team.contains(search_query),
-            Card.brand.contains(search_query)
+            Card.player_name.ilike(search_term),
+            Card.team.ilike(search_term),
+            Card.brand.ilike(search_term)
         ))
     
     sport = request.args.get('sport', '')
@@ -262,6 +263,42 @@ def toggle_availability(card_id):
     flash(f'Card marked as {status}.', 'success')
     
     return redirect(url_for('admin'))
+
+
+
+@app.route('/graded-cards')
+def graded_cards():
+    page = request.args.get('page', 1, type=int)
+    per_page = 12
+    
+    # Get only graded cards
+    query = Card.query.filter(
+        Card.is_available == True,
+        Card.grading_company != GradingCompany.UNGRADED
+    ).order_by(Card.date_added.desc())
+    
+    cards = query.paginate(
+        page=page, per_page=per_page, error_out=False
+    )
+    
+    return render_template('graded_cards.html', cards=cards)
+
+@app.route('/ungraded-cards') 
+def ungraded_cards():
+    page = request.args.get('page', 1, type=int)
+    per_page = 12
+    
+    # Get only ungraded cards
+    query = Card.query.filter(
+        Card.is_available == True,
+        Card.grading_company == GradingCompany.UNGRADED
+    ).order_by(Card.date_added.desc())
+    
+    cards = query.paginate(
+        page=page, per_page=per_page, error_out=False
+    )
+    
+    return render_template('ungraded_cards.html', cards=cards)
 
 @app.context_processor
 def utility_processor():

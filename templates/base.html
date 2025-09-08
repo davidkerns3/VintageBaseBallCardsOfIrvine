@@ -35,14 +35,16 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                            Sports
+                            Categories
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="{{ url_for('catalog', sport='baseball') }}">Baseball Cards</a></li>
                             <li><a class="dropdown-item" href="{{ url_for('catalog', sport='basketball') }}">Basketball Cards</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('catalog', grading_company='PSA') }}">PSA Graded</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('catalog', grading_company='BGS') }}">BGS Graded</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('graded_cards') }}"><i class="fas fa-certificate me-2"></i>Graded Cards</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('ungraded_cards') }}"><i class="fas fa-box-open me-2"></i>Ungraded Cards</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('catalog', grading_company='SGC') }}">SGC Graded</a></li>
                         </ul>
                     </li>
                 </ul>

@@ -125,7 +125,9 @@ document.addEventListener('DOMContentLoaded', function() {
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
                 // Here we could implement search suggestions
-                console.log('Search query:', this.value);
+                if (this.value.trim()) {
+                    console.log('Search query:', this.value);
+                }
             }, 300);
         });
     }
