@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Batting Leaders Hero Section -->
+<!-- Leader Cards Hero Section -->
 <section class="hero-section bg-gradient-vintage">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8 mx-auto text-center">
-                <h1 class="display-4 text-white fw-bold mb-3">⚾ Baseball Batting Leaders</h1>
-                <h2 class="h3 text-light mb-4">The Greatest Hitters of All Time</h2>
+                <h1 class="display-4 text-white fw-bold mb-3">🏆 Statistical Leader Cards</h1>
+                <h2 class="h3 text-light mb-4">Baseball's Greatest Statistical Leaders</h2>
                 <p class="lead text-light mb-4">
-                    Featuring cards from the most legendary batters in baseball history - 
-                    Triple Crown winners, batting champions, home run kings, and record holders.
+                    Featuring cards from baseball's most legendary statistical leaders - 
+                    batting champions, home run kings, pitching leaders, and record holders.
                 </p>
                 <div class="row text-center mt-5">
                     <div class="col-md-3 mb-3">
@@ -47,22 +47,22 @@
     </div>
 </section>
 
-<!-- Batting Leaders Collection -->
+<!-- Leader Cards Collection -->
 <section class="py-5">
     <div class="container">
         <div class="row">
             <div class="col-12 mb-4">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h3 class="text-vintage fw-bold">Legendary Batting Leaders Collection</h3>
-                    <span class="badge bg-vintage fs-6">{{ batting_leaders|length }} Cards Available</span>
+                    <h3 class="text-vintage fw-bold">Statistical Leaders Collection</h3>
+                    <span class="badge bg-vintage fs-6">{{ leader_cards|length }} Cards Available</span>
                 </div>
                 <hr class="vintage-divider">
             </div>
         </div>
 
-        {% if batting_leaders %}
+        {% if leader_cards %}
             <div class="row">
-                {% for card in batting_leaders %}
+                {% for card in leader_cards %}
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="card vintage-card h-100 shadow-sm">
                         {% if card.image_filename %}
@@ -70,10 +70,10 @@
                             <img src="{{ url_for('static', filename='images/' + card.image_filename) }}" 
                                  class="card-img-top" alt="{{ card.player_name }}">
                             
-                            <!-- Batting Leader Badge -->
+                            <!-- Leader Badge -->
                             <div class="position-absolute top-0 start-0 m-2">
                                 <span class="badge bg-warning text-dark">
-                                    <i class="fas fa-crown me-1"></i>Batting Leader
+                                    <i class="fas fa-crown me-1"></i>Leader Card
                                 </span>
                             </div>
                             
@@ -110,7 +110,7 @@
                                 {% endif %}
                             </p>
                             
-                            <!-- Batting Achievement -->
+                            <!-- Statistical Achievement -->
                             <div class="mb-3">
                                 {% if card.player_name == 'Mickey Mantle' %}
                                 <div class="achievement-badge">
@@ -164,8 +164,8 @@
                                 </div>
                                 {% else %}
                                 <div class="achievement-badge">
-                                    <i class="fas fa-baseball-ball text-warning"></i>
-                                    <small class="text-muted">Batting Legend</small>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <small class="text-muted">Statistical Leader</small>
                                 </div>
                                 {% endif %}
                             </div>
@@ -199,11 +199,11 @@
             </div>
         {% else %}
             <div class="col-12 text-center py-5">
-                <i class="fas fa-baseball-ball fa-4x text-muted mb-3"></i>
-                <h4 class="text-muted">No batting leaders available at this time</h4>
+                <i class="fas fa-crown fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No leader cards available at this time</h4>
                 <p class="text-muted">Check back soon for new additions to our collection!</p>
-                <a href="{{ url_for('catalog', sport='baseball') }}" class="btn btn-vintage">
-                    <i class="fas fa-search me-2"></i>Browse All Baseball Cards
+                <a href="{{ url_for('catalog') }}" class="btn btn-vintage">
+                    <i class="fas fa-search me-2"></i>Browse All Cards
                 </a>
             </div>
         {% endif %}

@@ -483,10 +483,10 @@ def featured_cards():
     
     return render_template('featured_cards.html', featured_cards=featured_cards)
 
-@app.route('/batting-leaders')
-def batting_leaders():
-    # Famous batting leaders from our collection
-    batting_leader_names = [
+@app.route('/leader-cards')
+def leader_cards():
+    # Famous statistical leaders from our collection (batting, pitching, etc.)
+    leader_names = [
         'Mickey Mantle',    # Home run leader, Triple Crown
         'Ted Williams',     # Last .400 hitter, batting champion  
         'Pete Rose',        # All-time hits leader
@@ -502,17 +502,30 @@ def batting_leaders():
         'Orlando Cepeda',   # MVP, slugger
         'Lou Brock',        # Stolen base leader
         'Joe Morgan',       # 2-time MVP
-        'Reggie Jackson'    # Mr. October
+        'Reggie Jackson',   # Mr. October
+        'Sandy Koufax',     # Pitching legend, ERA leader
+        'Whitey Ford',      # World Series wins leader
+        'Warren Spahn',     # Wins leader for lefties
+        'Ferguson Jenkins', # Strikeout leader
+        'Juan Marichal',    # ERA leader
+        'Hoyt Wilhelm',     # Saves leader
+        'Nolan Ryan',       # Strikeout king
+        'Tom Seaver',       # Cy Young winner
+        'Johnny Bench',     # Catching leader
+        'Ernie Banks',      # MVP, home run leader
+        'Brooks Robinson',  # Fielding leader
+        'Willie Stargell',  # Home run leader (if in collection)
+        'Harmon Killebrew', # Home run leader
+        'Frank Howard'      # Home run leader (if in collection)
     ]
     
-    # Get batting leader cards from our collection
-    batting_leaders_cards = Card.query.filter(
+    # Get statistical leader cards from our collection (all sports)
+    leader_cards_results = Card.query.filter(
         Card.is_available == True,
-        Card.sport == SportType.BASEBALL,
-        Card.player_name.in_(batting_leader_names)
+        Card.player_name.in_(leader_names)
     ).order_by(Card.price.desc()).all()
     
-    return render_template('batting_leaders.html', batting_leaders=batting_leaders_cards)
+    return render_template('leader_cards.html', leader_cards=leader_cards_results)
 
 @app.context_processor
 def utility_processor():
