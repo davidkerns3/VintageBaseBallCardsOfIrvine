@@ -131,6 +131,30 @@
                     </div>
                     {% endif %}
                     
+                    <!-- Player Biography -->
+                    {% if card.player_summary or card.fun_fact %}
+                    <div class="mb-4">
+                        <h5 class="text-vintage">About {{ card.player_name }}</h5>
+                        {% if card.player_summary %}
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-user-circle me-2"></i>Career Highlights</h6>
+                                <p class="card-text">{{ card.player_summary }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if card.fun_fact %}
+                        <div class="card">
+                            <div class="card-body bg-light">
+                                <h6 class="card-title text-vintage"><i class="fas fa-lightbulb me-2"></i>Fun Fact</h6>
+                                <p class="card-text">{{ card.fun_fact }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
                     <!-- Add to Cart Button -->
                     {% if card.is_available %}
                     <div class="d-grid gap-2">
