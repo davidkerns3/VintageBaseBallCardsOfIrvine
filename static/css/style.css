@@ -354,3 +354,40 @@ footer {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.05); }
 }
+
+/* Batting Leaders specific styles */
+.bg-gradient-vintage {
+    background: linear-gradient(135deg, var(--vintage-brown) 0%, #5D4E37 100%);
+}
+
+.stat-highlight {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.stat-highlight:hover {
+    transform: translateY(-5px);
+}
+
+.achievement-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 193, 7, 0.1);
+    border-radius: 0.25rem;
+    border-left: 3px solid var(--vintage-gold);
+}
+
+.bg-star-gold {
+    background-color: #FFD700 !important;
+}
+
+.vintage-divider {
+    border: none;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--vintage-gold), transparent);
+}

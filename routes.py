@@ -363,6 +363,37 @@ def featured_cards():
     
     return render_template('featured_cards.html', featured_cards=featured_cards)
 
+@app.route('/batting-leaders')
+def batting_leaders():
+    # Famous batting leaders from our collection
+    batting_leader_names = [
+        'Mickey Mantle',    # Home run leader, Triple Crown
+        'Ted Williams',     # Last .400 hitter, batting champion  
+        'Pete Rose',        # All-time hits leader
+        'Hank Aaron',       # Home run king
+        'Willie Mays',      # Say Hey Kid, power hitter
+        'Roberto Clemente', # Batting champion, 3000 hits
+        'Carl Yastrzemski', # Triple Crown winner
+        'Tony Oliva',       # Multiple batting champion
+        'Al Kaline',        # Batting champion
+        'Frank Robinson',   # Triple Crown winner
+        'Harmon Killebrew', # Home run leader
+        'Willie McCovey',   # Home run champion
+        'Orlando Cepeda',   # MVP, slugger
+        'Lou Brock',        # Stolen base leader
+        'Joe Morgan',       # 2-time MVP
+        'Reggie Jackson'    # Mr. October
+    ]
+    
+    # Get batting leader cards from our collection
+    batting_leaders_cards = Card.query.filter(
+        Card.is_available == True,
+        Card.sport == SportType.BASEBALL,
+        Card.player_name.in_(batting_leader_names)
+    ).order_by(Card.price.desc()).all()
+    
+    return render_template('batting_leaders.html', batting_leaders=batting_leaders_cards)
+
 @app.context_processor
 def utility_processor():
     def get_cart_count():
