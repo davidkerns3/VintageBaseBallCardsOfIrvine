@@ -45,6 +45,8 @@ class Card(db.Model):
     # Additional details
     description = db.Column(db.Text)
     rookie_card = db.Column(db.Boolean, default=False)
+    quality_score = db.Column(db.Integer)  # 0-10 quality score
+    certification_info = db.Column(db.String(200))  # Additional certification details
     
     # Images
     image_filename = db.Column(db.String(200))
