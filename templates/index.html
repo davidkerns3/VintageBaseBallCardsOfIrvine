@@ -23,8 +23,27 @@
             </div>
             <div class="col-lg-6">
                 <div class="hero-images">
-                    <img src="https://pixabay.com/get/g9d6b1ce2d912b57eef701d422b288bed32892614b61f622943ffeb254e50afa34c7d94d0f40e9ea1c07ff65793027db2b9066a90443b06510579588abd5880cd_1280.jpg" 
-                         alt="Vintage Baseball Cards" class="img-fluid rounded shadow">
+                    <!-- Hero Image Carousel -->
+                    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='images/hero_image_1.jpg') }}" 
+                                     alt="Vintage Sports Cards Collection" class="d-block w-100 img-fluid rounded shadow">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='images/hero_image_2.jpg') }}" 
+                                     alt="Premium Vintage Card Collection" class="d-block w-100 img-fluid rounded shadow">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
