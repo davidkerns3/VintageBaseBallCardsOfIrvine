@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Full Collection - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Collection Header -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-3 text-vintage mb-3">Complete Vintage Collection</h1>
+            <p class="lead text-muted mb-4">The Golden Era of Sports Cards (1957-1970)</p>
+            
+            <!-- Collection Stats -->
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="card card-vintage text-center">
+                        <div class="card-body py-3">
+                            <h3 class="text-vintage mb-1">{{ total_cards }}</h3>
+                            <small class="text-muted">Total Cards</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="card card-vintage text-center">
+                        <div class="card-body py-3">
+                            <h3 class="text-vintage mb-1">{{ baseball_cards }}</h3>
+                            <small class="text-muted">Baseball</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="card card-vintage text-center">
+                        <div class="card-body py-3">
+                            <h3 class="text-vintage mb-1">{{ basketball_cards }}</h3>
+                            <small class="text-muted">Basketball</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="card card-vintage text-center">
+                        <div class="card-body py-3">
+                            <h3 class="text-vintage mb-1">{{ graded_cards }}</h3>
+                            <small class="text-muted">Graded</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="card card-vintage text-center">
+                        <div class="card-body py-3">
+                            <h3 class="text-vintage mb-1">${{ "%.0f"|format(total_value) }}</h3>
+                            <small class="text-muted">Total Value</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collection Sections -->
+    
+    <!-- Hall of Fame Rookies -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-vintage mb-4">
+                <i class="fas fa-star text-warning me-2"></i>Hall of Fame Rookies
+            </h2>
+            <div class="row">
+                {% for card in rookie_cards %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card card-vintage h-100 border-warning">
+                        {% if card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                             class="card-img-top" alt="{{ card.player_name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ card.player_name }}</h6>
+                            <p class="card-text small text-muted mb-2">{{ card.year }} {{ card.brand }} #{{ card.card_number }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">ROOKIE</span>
+                                <span class="badge bg-{% if card.quality_score >= 8 %}success{% elif card.quality_score >= 6 %}warning{% else %}secondary{% endif %}">
+                                    {{ card.quality_score or 0 }}/10
+                                </span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-vintage">${{ "%.0f"|format(card.price) }}</span>
+                                <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-vintage btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- SGC Graded Collection -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-vintage mb-4">
+                <i class="fas fa-certificate text-primary me-2"></i>SGC Professionally Graded
+            </h2>
+            <div class="row">
+                {% for card in graded_collection %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card card-vintage h-100 border-primary">
+                        {% if card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                             class="card-img-top" alt="{{ card.player_name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ card.player_name }}</h6>
+                            <p class="card-text small text-muted mb-2">{{ card.year }} {{ card.brand }} #{{ card.card_number }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-vintage">{{ card.grading_company.value }} {{ card.grade }}</span>
+                                <span class="badge bg-{% if card.quality_score >= 8 %}success{% elif card.quality_score >= 6 %}warning{% else %}secondary{% endif %}">
+                                    {{ card.quality_score or 0 }}/10
+                                </span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-vintage">${{ "%.0f"|format(card.price) }}</span>
+                                <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-vintage btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Baseball Legends -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-vintage mb-4">
+                <i class="fas fa-baseball-ball text-success me-2"></i>Baseball Hall of Famers
+            </h2>
+            <div class="row">
+                {% for card in baseball_legends %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card card-vintage h-100">
+                        {% if card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                             class="card-img-top" alt="{{ card.player_name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ card.player_name }}</h6>
+                            <p class="card-text small text-muted mb-2">{{ card.year }} {{ card.brand }} #{{ card.card_number }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-success">{{ card.team }}</span>
+                                <span class="badge bg-{% if card.quality_score >= 8 %}success{% elif card.quality_score >= 6 %}warning{% else %}secondary{% endif %}">
+                                    {{ card.quality_score or 0 }}/10
+                                </span>
+                            </div>
+                            
+                            {% if card.back_image_filename %}
+                            <p class="small text-info mb-2">
+                                <i class="fas fa-images me-1"></i>Front & Back Available
+                            </p>
+                            {% endif %}
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-vintage">${{ "%.0f"|format(card.price) }}</span>
+                                <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-vintage btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Basketball Legends -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-vintage mb-4">
+                <i class="fas fa-basketball-ball text-info me-2"></i>Basketball Hall of Famers
+            </h2>
+            <div class="row">
+                {% for card in basketball_legends %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card card-vintage h-100">
+                        {% if card.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image_filename) }}" 
+                             class="card-img-top" alt="{{ card.player_name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ card.player_name }}</h6>
+                            <p class="card-text small text-muted mb-2">{{ card.year }} {{ card.brand }} #{{ card.card_number }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-info text-dark">{{ card.team }}</span>
+                                <span class="badge bg-{% if card.quality_score >= 8 %}success{% elif card.quality_score >= 6 %}warning{% else %}secondary{% endif %}">
+                                    {{ card.quality_score or 0 }}/10
+                                </span>
+                            </div>
+                            
+                            {% if card.back_image_filename %}
+                            <p class="small text-info mb-2">
+                                <i class="fas fa-images me-1"></i>Front & Back Available
+                            </p>
+                            {% endif %}
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-vintage">${{ "%.0f"|format(card.price) }}</span>
+                                <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-outline-vintage btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Collection Actions -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="bg-light rounded p-4">
+                <h4 class="text-vintage mb-3">Explore by Category</h4>
+                <div class="btn-group-vertical btn-group-lg d-md-none mb-3">
+                    <a href="{{ url_for('graded_cards') }}" class="btn btn-vintage">
+                        <i class="fas fa-certificate me-2"></i>Graded Cards
+                    </a>
+                    <a href="{{ url_for('ungraded_cards') }}" class="btn btn-outline-vintage">
+                        <i class="fas fa-box-open me-2"></i>Ungraded Cards
+                    </a>
+                    <a href="{{ url_for('catalog') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-search me-2"></i>Browse & Filter
+                    </a>
+                </div>
+                <div class="btn-group d-none d-md-inline-flex">
+                    <a href="{{ url_for('graded_cards') }}" class="btn btn-vintage">
+                        <i class="fas fa-certificate me-2"></i>Graded Cards
+                    </a>
+                    <a href="{{ url_for('ungraded_cards') }}" class="btn btn-outline-vintage">
+                        <i class="fas fa-box-open me-2"></i>Ungraded Cards
+                    </a>
+                    <a href="{{ url_for('catalog') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-search me-2"></i>Browse & Filter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

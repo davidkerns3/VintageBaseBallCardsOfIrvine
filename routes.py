@@ -319,6 +319,35 @@ def ungraded_cards():
     
     return render_template('ungraded_cards.html', cards=cards)
 
+@app.route('/full-collection')
+def full_collection():
+    # Get all available cards
+    all_cards = Card.query.filter_by(is_available=True).all()
+    
+    # Categorize cards
+    rookie_cards = [card for card in all_cards if card.rookie_card]
+    graded_collection = [card for card in all_cards if card.grading_company != GradingCompany.UNGRADED]
+    baseball_legends = [card for card in all_cards if card.sport == SportType.BASEBALL and not card.rookie_card]
+    basketball_legends = [card for card in all_cards if card.sport == SportType.BASKETBALL and not card.rookie_card]
+    
+    # Calculate stats
+    total_cards = len(all_cards)
+    baseball_cards = len([card for card in all_cards if card.sport == SportType.BASEBALL])
+    basketball_cards = len([card for card in all_cards if card.sport == SportType.BASKETBALL])
+    graded_cards = len(graded_collection)
+    total_value = sum(card.price for card in all_cards)
+    
+    return render_template('full_collection.html',
+                         rookie_cards=rookie_cards,
+                         graded_collection=graded_collection,
+                         baseball_legends=baseball_legends,
+                         basketball_legends=basketball_legends,
+                         total_cards=total_cards,
+                         baseball_cards=baseball_cards,
+                         basketball_cards=basketball_cards,
+                         graded_cards=graded_cards,
+                         total_value=total_value)
+
 @app.context_processor
 def utility_processor():
     def get_cart_count():
