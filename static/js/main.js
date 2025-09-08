@@ -167,6 +167,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Card flip keyboard navigation (for card detail pages)
+    document.addEventListener('keydown', function(e) {
+        // Only activate on card detail pages (check if card flip elements exist)
+        if (document.getElementById('cardFrontImage') && document.getElementById('cardBackImage')) {
+            if (e.key === 'ArrowLeft') {
+                showCardSide('front');
+            } else if (e.key === 'ArrowRight') {
+                showCardSide('back');
+            }
+        }
+    });
+
     // Grading company field toggle for add card form
     const gradingSelect = document.getElementById('grading_company');
     if (gradingSelect) {
@@ -207,9 +219,51 @@ function hideLoading(element, originalText) {
     element.disabled = false;
 }
 
+// Card front/back toggle functionality
+function showCardSide(side) {
+    console.log('Switching to side:', side);
+    
+    const frontImage = document.getElementById('cardFrontImage');
+    const backImage = document.getElementById('cardBackImage');
+    const frontBtn = document.getElementById('frontBtn');
+    const backBtn = document.getElementById('backBtn');
+    const indicator = document.getElementById('sideIndicator');
+    
+    // Check if elements exist (some cards may not have back images)
+    if (!frontImage || !backImage || !frontBtn || !backBtn || !indicator) {
+        console.warn('Card flip elements not found');
+        return;
+    }
+    
+    if (side === 'front') {
+        frontImage.style.display = 'block';
+        backImage.style.display = 'none';
+        frontBtn.classList.add('active');
+        frontBtn.classList.remove('btn-outline-vintage');
+        frontBtn.classList.add('btn-vintage');
+        backBtn.classList.remove('active');
+        backBtn.classList.add('btn-outline-vintage');
+        backBtn.classList.remove('btn-vintage');
+        indicator.textContent = 'Front Side';
+    } else if (side === 'back') {
+        frontImage.style.display = 'none';
+        backImage.style.display = 'block';
+        backBtn.classList.add('active');
+        backBtn.classList.remove('btn-outline-vintage');
+        backBtn.classList.add('btn-vintage');
+        frontBtn.classList.remove('active');
+        frontBtn.classList.add('btn-outline-vintage');
+        frontBtn.classList.remove('btn-vintage');
+        indicator.textContent = 'Back Side - Stats & Info';
+    }
+}
+
 // Export functions for global use
 window.VintageCards = {
     formatPrice,
     showLoading,
     hideLoading
 };
+
+// Make showCardSide globally available
+window.showCardSide = showCardSide;
