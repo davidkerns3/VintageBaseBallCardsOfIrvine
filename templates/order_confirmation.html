@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Success Header -->
+            <div class="text-center mb-5">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle fa-5x text-success"></i>
+                </div>
+                <h1 class="text-vintage fw-bold">Order Confirmed!</h1>
+                <p class="lead text-muted">Thank you for your purchase from Vintage Sports Cards</p>
+            </div>
+            
+            <!-- Order Details Card -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-vintage text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-receipt me-2"></i>
+                        Order #{{ order.id }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Customer Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-vintage fw-bold">Customer Information</h6>
+                            <p class="mb-1"><strong>Name:</strong> {{ order.customer_name }}</p>
+                            <p class="mb-1"><strong>Email:</strong> {{ order.customer_email }}</p>
+                            {% if order.customer_phone %}
+                            <p class="mb-1"><strong>Phone:</strong> {{ order.customer_phone }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-vintage fw-bold">Order Details</h6>
+                            <p class="mb-1"><strong>Order Date:</strong> {{ order.date_created.strftime('%B %d, %Y at %I:%M %p') }}</p>
+                            <p class="mb-1"><strong>Status:</strong> 
+                                <span class="badge {% if order.status == 'paid' %}bg-success{% else %}bg-warning{% endif %}">
+                                    {{ order.status.title() }}
+                                </span>
+                            </p>
+                            <p class="mb-1"><strong>Total:</strong> <span class="text-vintage fw-bold">${{ "%.2f"|format(order.total_amount) }}</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Shipping Address -->
+                    {% if order.shipping_address and order.shipping_address != "PayPal Address - Contact customer for details" %}
+                    <div class="mb-4">
+                        <h6 class="text-vintage fw-bold">Shipping Address</h6>
+                        <p class="text-muted">{{ order.shipping_address }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Order Items -->
+                    <div class="mb-4">
+                        <h6 class="text-vintage fw-bold">Items Ordered</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Card</th>
+                                        <th>Player</th>
+                                        <th>Year & Brand</th>
+                                        <th>Qty</th>
+                                        <th class="text-end">Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.items %}
+                                    <tr>
+                                        <td>
+                                            {% if item.card.image_filename %}
+                                            <img src="{{ url_for('static', filename='uploads/' + item.card.image_filename) }}" 
+                                                 alt="{{ item.card.player_name }}" 
+                                                 class="img-thumbnail" 
+                                                 style="width: 40px; height: 40px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" 
+                                                 style="width: 40px; height: 40px; border-radius: 4px;">
+                                                <i class="fas fa-image text-muted small"></i>
+                                            </div>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <strong>{{ item.card.player_name }}</strong><br>
+                                            <small class="text-muted">{{ item.card.team }}</small>
+                                        </td>
+                                        <td>
+                                            {{ item.card.year }} {{ item.card.brand }}<br>
+                                            <small class="text-muted">#{{ item.card.card_number }}</small>
+                                        </td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td class="text-end">
+                                            <strong>${{ "%.2f"|format(item.price_at_time * item.quantity) }}</strong>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-light">
+                                        <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                                        <td class="text-end"><strong class="text-vintage">${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- What's Next -->
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-info-circle me-2"></i>What happens next?
+                        </h6>
+                        {% if order.status == 'paid' %}
+                        <p class="mb-0">
+                            Your payment has been processed successfully! We will carefully package your vintage cards 
+                            and send you tracking information within 1-2 business days. Thank you for choosing Vintage Sports Cards!
+                        </p>
+                        {% else %}
+                        <p class="mb-0">
+                            We will contact you within 24 hours to confirm your order details and arrange payment. 
+                            Your cards are reserved during this time.
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <a href="{{ url_for('catalog') }}" class="btn btn-outline-vintage me-3">
+                    <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-vintage">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

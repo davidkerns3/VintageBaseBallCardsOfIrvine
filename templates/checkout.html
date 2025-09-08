@@ -77,6 +77,29 @@
                     {{ form.submit(class="btn btn-vintage btn-lg") }}
                 </div>
             </form>
+            
+            <!-- PayPal Payment Option -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fab fa-paypal me-2"></i>Pay with PayPal
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">
+                        Pay securely with your PayPal account. No need to fill out the form above when using PayPal.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <button id="paypal-button" class="btn btn-warning btn-lg">
+                            <i class="fab fa-paypal me-2"></i>
+                            Pay ${{ "%.2f"|format(total) }} with PayPal
+                        </button>
+                    </div>
+                    <small class="text-muted d-block mt-2 text-center">
+                        You'll be redirected to PayPal to complete your payment
+                    </small>
+                </div>
+            </div>
         </div>
         
         <!-- Order Summary -->
@@ -136,4 +159,39 @@
         </div>
     </div>
 </div>
+
+<script>
+document.getElementById('paypal-button').addEventListener('click', function() {
+    // Disable button to prevent double clicks
+    this.disabled = true;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+    
+    // Create PayPal payment
+    fetch('{{ url_for("create_paypal_payment") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.approval_url) {
+            // Redirect to PayPal
+            window.location.href = data.approval_url;
+        } else {
+            alert('Payment creation failed: ' + (data.error || 'Unknown error'));
+            // Re-enable button
+            this.disabled = false;
+            this.innerHTML = '<i class="fab fa-paypal me-2"></i>Pay ${{ "%.2f"|format(total) }} with PayPal';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Payment creation failed. Please try again.');
+        // Re-enable button
+        this.disabled = false;
+        this.innerHTML = '<i class="fab fa-paypal me-2"></i>Pay ${{ "%.2f"|format(total) }} with PayPal';
+    });
+});
+</script>
 {% endblock %}
