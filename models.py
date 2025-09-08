@@ -48,6 +48,10 @@ class Card(db.Model):
     quality_score = db.Column(db.Integer)  # 0-10 quality score
     certification_info = db.Column(db.String(200))  # Additional certification details
     
+    # Player biographical information
+    player_summary = db.Column(db.Text)  # Career highlights and biography
+    fun_fact = db.Column(db.Text)  # Interesting facts about the player
+    
     # Images
     image_filename = db.Column(db.String(200))
     back_image_filename = db.Column(db.String(200))
