@@ -187,3 +187,53 @@
     {% endif %}
 </div>
 {% endblock %}
+
+{% if card.back_image_filename %}
+<script>
+function showCardSide(side) {
+    console.log('Switching to side:', side);
+    
+    const frontImage = document.getElementById('cardFrontImage');
+    const backImage = document.getElementById('cardBackImage');
+    const frontBtn = document.getElementById('frontBtn');
+    const backBtn = document.getElementById('backBtn');
+    const indicator = document.getElementById('sideIndicator');
+    
+    if (side === 'front') {
+        frontImage.style.display = 'block';
+        backImage.style.display = 'none';
+        frontBtn.classList.add('active');
+        frontBtn.classList.remove('btn-outline-vintage');
+        frontBtn.classList.add('btn-vintage');
+        backBtn.classList.remove('active');
+        backBtn.classList.add('btn-outline-vintage');
+        backBtn.classList.remove('btn-vintage');
+        indicator.textContent = 'Front Side';
+    } else {
+        frontImage.style.display = 'none';
+        backImage.style.display = 'block';
+        backBtn.classList.add('active');
+        backBtn.classList.remove('btn-outline-vintage');
+        backBtn.classList.add('btn-vintage');
+        frontBtn.classList.remove('active');
+        frontBtn.classList.add('btn-outline-vintage');
+        frontBtn.classList.remove('btn-vintage');
+        indicator.textContent = 'Back Side - Stats & Info';
+    }
+}
+
+// Add keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') {
+        showCardSide('front');
+    } else if (e.key === 'ArrowRight') {
+        showCardSide('back');
+    }
+});
+
+// Ensure the script loads
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Card flip functionality loaded');
+});
+</script>
+{% endif %}
