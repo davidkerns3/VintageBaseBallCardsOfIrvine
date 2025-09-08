@@ -1,0 +1,21 @@
+Original -> New Filename
+========================================
+IMG_1090.JPG -> vintage_img_1090_1859ff7d.jpg
+IMG_1120.JPG -> vintage_img_1120_bfe24753.jpg
+IMG_1151.JPG -> vintage_img_1151_d30842a2.jpg
+IMG_1152.JPG -> vintage_img_1152_2d31a73c.jpg
+IMG_1154.JPG -> vintage_img_1154_a541dd3b.jpg
+IMG_1188.JPG -> vintage_img_1188_f49d1139.jpg
+IMG_1192.JPG -> vintage_img_1192_fe243eb0.jpg
+IMG_1210.JPG -> vintage_img_1210_d42b5323.jpg
+IMG_1211.JPG -> vintage_img_1211_4889714e.jpg
+IMG_1213.JPG -> vintage_img_1213_51c0a094.jpg
+IMG_1215.JPG -> vintage_img_1215_03e91c61.jpg
+IMG_1234.JPG -> vintage_img_1234_44f54afb.jpg
+IMG_1270.JPG -> vintage_img_1270_9f124a2d.jpg
+IMG_1289.JPG -> vintage_img_1289_d8b41403.jpg
+IMG_1354.JPG -> vintage_img_1354_e789ac7b.jpg
+IMG_1357.JPG -> vintage_img_1357_bab7847a.jpg
+IMG_1363.JPG -> vintage_img_1363_0effb2a9.jpg
+IMG_1370.JPG -> vintage_img_1370_226ccdd5.jpg
+IMG_1409.JPG -> vintage_img_1409_1fb9217f.jpg
