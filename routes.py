@@ -348,6 +348,15 @@ def full_collection():
                          graded_cards=graded_cards,
                          total_value=total_value)
 
+@app.route('/featured-cards')
+def featured_cards():
+    # Get all available cards with player summaries, ordered by year and significance
+    featured_cards = Card.query.filter_by(is_available=True).filter(
+        Card.player_summary.isnot(None)
+    ).order_by(Card.price.desc()).all()
+    
+    return render_template('featured_cards.html', featured_cards=featured_cards)
+
 @app.context_processor
 def utility_processor():
     def get_cart_count():

@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Featured Players - Vintage Sports Cards{% endblock %}
+
+{% block content %}
+<!-- Custom styles for the featured cards page -->
+<style>
+.featured-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    position: relative;
+}
+
+.section-vintage-brown {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+}
+
+.section-vintage-gold {
+    background: linear-gradient(135deg, #DAA520 0%, #FFD700 100%);
+    color: #3D2914;
+}
+
+.section-vintage-green {
+    background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+    color: white;
+}
+
+.section-vintage-navy {
+    background: linear-gradient(135deg, #191970 0%, #4169E1 100%);
+    color: white;
+}
+
+.section-vintage-maroon {
+    background: linear-gradient(135deg, #800000 0%, #DC143C 100%);
+    color: white;
+}
+
+.section-vintage-orange {
+    background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+    color: #3D2914;
+}
+
+.featured-card-image {
+    max-height: 500px;
+    width: auto;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.featured-card-image:hover {
+    transform: scale(1.05);
+}
+
+.player-name {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.card-info {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.player-summary {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.fun-fact {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    border-left: 5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.fun-fact::before {
+    content: "💡 Fun Fact: ";
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.price-badge {
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 15px 25px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.section-indicator {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+.section-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    margin: 8px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.section-dot.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    opacity: 0.7;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+.rookie-badge {
+    background: #FF6B35;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+@media (max-width: 768px) {
+    .player-name {
+        font-size: 2.5rem;
+    }
+    .featured-section {
+        padding: 40px 0;
+        min-height: auto;
+    }
+    .featured-card-image {
+        max-height: 300px;
+    }
+}
+</style>
+
+<!-- Section Navigation Dots -->
+<div class="section-indicator">
+    {% for card in featured_cards[:6] %}
+    <div class="section-dot" data-section="{{ loop.index0 }}"></div>
+    {% endfor %}
+</div>
+
+{% for card in featured_cards %}
+{% set color_classes = [
+    'section-vintage-brown',
+    'section-vintage-gold', 
+    'section-vintage-green',
+    'section-vintage-navy',
+    'section-vintage-maroon',
+    'section-vintage-orange'
+] %}
+{% set section_class = color_classes[loop.index0 % color_classes|length] %}
+
+<section class="featured-section {{ section_class }}" id="section-{{ loop.index0 }}">
+    <div class="container">
+        <div class="row align-items-center">
+            {% if loop.index0 % 2 == 0 %}
+            <!-- Card on left, text on right -->
+            <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                <img src="{{ url_for('static', filename='images/' + card.image_filename) }}" 
+                     alt="{{ card.player_name }}" 
+                     class="featured-card-image img-fluid">
+            </div>
+            <div class="col-lg-7">
+                <h1 class="player-name">
+                    {{ card.player_name }}
+                    {% if card.rookie_card %}
+                    <span class="rookie-badge">ROOKIE CARD</span>
+                    {% endif %}
+                </h1>
+                <div class="card-info">
+                    <strong>{{ card.year }} {{ card.brand }}</strong> • {{ card.team }} • 
+                    {% if card.sport.value == 'baseball' %}⚾{% else %}🏀{% endif %} {{ card.sport.value.title() }}
+                    {% if card.grading_company.value != 'Ungraded' %}
+                    • {{ card.grading_company.value }} {{ card.grade }}
+                    {% endif %}
+                </div>
+                
+                {% if card.player_summary %}
+                <div class="player-summary">
+                    {{ card.player_summary }}
+                </div>
+                {% endif %}
+                
+                {% if card.fun_fact %}
+                <div class="fun-fact">
+                    {{ card.fun_fact }}
+                </div>
+                {% endif %}
+                
+                <div class="price-badge">
+                    ${{ "%.0f"|format(card.price) }}
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-eye me-2"></i>View Details
+                    </a>
+                    <a href="{{ url_for('add_to_cart', card_id=card.id) }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <!-- Text on left, card on right -->
+            <div class="col-lg-7 order-lg-1">
+                <h1 class="player-name">
+                    {{ card.player_name }}
+                    {% if card.rookie_card %}
+                    <span class="rookie-badge">ROOKIE CARD</span>
+                    {% endif %}
+                </h1>
+                <div class="card-info">
+                    <strong>{{ card.year }} {{ card.brand }}</strong> • {{ card.team }} • 
+                    {% if card.sport.value == 'baseball' %}⚾{% else %}🏀{% endif %} {{ card.sport.value.title() }}
+                    {% if card.grading_company.value != 'Ungraded' %}
+                    • {{ card.grading_company.value }} {{ card.grade }}
+                    {% endif %}
+                </div>
+                
+                {% if card.player_summary %}
+                <div class="player-summary">
+                    {{ card.player_summary }}
+                </div>
+                {% endif %}
+                
+                {% if card.fun_fact %}
+                <div class="fun-fact">
+                    {{ card.fun_fact }}
+                </div>
+                {% endif %}
+                
+                <div class="price-badge">
+                    ${{ "%.0f"|format(card.price) }}
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('card_detail', card_id=card.id) }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-eye me-2"></i>View Details
+                    </a>
+                    <a href="{{ url_for('add_to_cart', card_id=card.id) }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center mb-4 mb-lg-0 order-lg-2">
+                <img src="{{ url_for('static', filename='images/' + card.image_filename) }}" 
+                     alt="{{ card.player_name }}" 
+                     class="featured-card-image img-fluid">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if loop.first %}
+    <div class="scroll-hint">
+        <i class="fas fa-chevron-down fa-2x"></i>
+    </div>
+    {% endif %}
+</section>
+{% endfor %}
+
+<script>
+// Smooth scrolling and section indicator
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.featured-section');
+    const dots = document.querySelectorAll('.section-dot');
+    
+    // Click handler for navigation dots
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    
+    // Update active dot based on scroll position
+    function updateActiveDot() {
+        const scrollPos = window.scrollY + window.innerHeight / 2;
+        
+        sections.forEach((section, index) => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            
+            if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                dots.forEach(dot => dot.classList.remove('active'));
+                if (dots[index]) {
+                    dots[index].classList.add('active');
+                }
+            }
+        });
+    }
+    
+    // Set initial active dot
+    updateActiveDot();
+    
+    // Update active dot on scroll
+    window.addEventListener('scroll', updateActiveDot);
+    
+    // Hide scroll hint after first scroll
+    let hasScrolled = false;
+    window.addEventListener('scroll', () => {
+        if (!hasScrolled) {
+            const scrollHint = document.querySelector('.scroll-hint');
+            if (scrollHint) {
+                scrollHint.style.opacity = '0';
+            }
+            hasScrolled = true;
+        }
+    });
+});
+</script>
+
+{% endblock %}
